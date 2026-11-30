@@ -96,10 +96,25 @@ body.motion-paused .comic-bubble,.comic-bubble:hover{animation-play-state:paused
 .poster-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;align-items:center}
 .poster-download{background:#111;color:#fff;font-weight:bold;padding:11px 18px;text-decoration:none;border:2px solid #111;box-shadow:2px 2px 0 #079cef;font-size:14px}
 @media(max-width:420px){.feedback-panel,.counter-panel,.poster-panel{padding:14px}.feedback-buttons{gap:7px}.feedback-buttons button{font-size:12px;padding:8px}.counter-grid span{font-size:11px}}
-</style></head><body><div class="layout"><aside class="bubble-rail left" aria-hidden="true"><span class="comic-bubble b0" style="--tilt:-9deg">整合营销</span><span class="comic-bubble b1" style="--tilt:6deg">品牌个性</span><span class="comic-bubble b2" style="--tilt:-4deg">Web 2.0</span><span class="comic-bubble b3" style="--tilt:9deg">非主流</span><span class="comic-bubble b4" style="--tilt:-6deg">病毒营销</span><span class="comic-bubble b0" style="--tilt:3deg">神马都是浮云</span><span class="comic-bubble b1" style="--tilt:7deg">给力</span><span class="comic-bubble b2" style="--tilt:-8deg">屌丝逆袭</span><span class="comic-bubble b3" style="--tilt:4deg">正能量</span><span class="comic-bubble b4" style="--tilt:-3deg">互联网思维</span><span class="comic-bubble b0" style="--tilt:8deg">粉丝经济</span><span class="comic-bubble b1" style="--tilt:-5deg">O2O</span><span class="comic-bubble b2" style="--tilt:2deg">互联网+</span><span class="comic-bubble b3" style="--tilt:-7deg">超级IP</span><span class="comic-bubble b4" style="--tilt:5deg">工匠精神</span></aside><main><header class="hero"><div class="kicker">作者：@洪流的广告流言</div><h1 class="wordmark" aria-label="策略屁话生成器"><span class="wordmark-main" aria-hidden="true">策略</span><span class="wordmark-aside" aria-hidden="true"><span>屁</span><span>话</span></span><span class="wordmark-main" aria-hidden="true">生成器</span></h1><p class="sub">时代在变，流行词在变，品牌年轻化的初心不变。</p></header><section class="controls"><div class="fields"><div><label for="topic">输入品牌、产品或策略命题</label><input id="topic" maxlength="160" value="如何让年轻人爱上白开水？" placeholder="例如：如何让年轻人爱上白开水？"></div><div><label id="year-label">选择年份</label><div class="years" id="year-buttons" role="group" aria-labelledby="year-label"></div><input type="hidden" id="year" value="2026"></div></div><div class="buttons main-actions"><button class="primary" id="generate" type="button">生成策略屁话</button><button id="example" type="button">随机命题</button></div></section><div class="status" id="matched" style="color:#666;margin-top:12px;line-height:1.6"></div><article class="paper" id="paper"><div class="meta"><span id="meta"></span><span>CONFIDENTIAL</span></div><h2 id="heading"></h2><p id="insight"></p><p id="strategy"></p><p id="revision-note" class="revision-note" hidden></p><p class="end" id="ending"></p><div class="foot"><span>本工具纯属行业讽刺，所有洞察均未经过调研。</span><span class="signature">作者：@洪流的广告流言</span></div></article><div class="result-actions"><button id="copy" type="button">复制文案</button><button id="poster" type="button">生成分享海报</button><div class="status" id="status" role="status"></div></div>
+
+/* Share poster modal */
+#poster-panel{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 28px));max-height:calc(100% - 28px);padding:20px;background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #111;overflow:auto;overscroll-behavior:contain}
+#poster-panel:not([open]){display:none}
+#poster-panel[open]{display:flex;flex-direction:column;gap:12px}
+#poster-panel::backdrop{background:rgba(0,0,0,.64)}
+.poster-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none}
+.poster-modal-head h3{margin:5px 0 0}
+#poster-close{font-size:25px;line-height:1;width:36px;height:36px;flex:none;padding:0;box-shadow:2px 2px 0 #111}
+.poster-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1;background:#e7e7e7;border:1px solid #111;padding:8px}
+#poster-panel img{display:block;width:100%;height:auto;max-width:none;border:0}
+#poster-panel .poster-actions{margin:0;flex:none}
+#poster-panel p{margin:0;text-align:center;flex:none}
+body.poster-open{overflow:hidden}
+@media(max-width:420px){#poster-panel{padding:12px;gap:9px}.poster-modal-head h3{font-size:17px}}
+</style></head><body><div class="layout"><aside class="bubble-rail left" aria-hidden="true"><span class="comic-bubble b0" style="--tilt:-9deg">整合营销</span><span class="comic-bubble b1" style="--tilt:6deg">品牌个性</span><span class="comic-bubble b2" style="--tilt:-4deg">Web 2.0</span><span class="comic-bubble b3" style="--tilt:9deg">非主流</span><span class="comic-bubble b4" style="--tilt:-6deg">病毒营销</span><span class="comic-bubble b0" style="--tilt:3deg">神马都是浮云</span><span class="comic-bubble b1" style="--tilt:7deg">给力</span><span class="comic-bubble b2" style="--tilt:-8deg">屌丝逆袭</span><span class="comic-bubble b3" style="--tilt:4deg">正能量</span><span class="comic-bubble b4" style="--tilt:-3deg">互联网思维</span><span class="comic-bubble b0" style="--tilt:8deg">粉丝经济</span><span class="comic-bubble b1" style="--tilt:-5deg">O2O</span><span class="comic-bubble b2" style="--tilt:2deg">互联网+</span><span class="comic-bubble b3" style="--tilt:-7deg">超级IP</span><span class="comic-bubble b4" style="--tilt:5deg">工匠精神</span></aside><main><header class="hero"><div class="kicker">作者：@洪流的广告流言</div><h1 class="wordmark" aria-label="策略屁话生成器"><span class="wordmark-main" aria-hidden="true">策略</span><span class="wordmark-aside" aria-hidden="true"><span>屁</span><span>话</span></span><span class="wordmark-main" aria-hidden="true">生成器</span></h1><p class="sub">时代在变，流行词在变，品牌年轻化的初心不变。</p></header><section class="controls"><div class="fields"><div><label for="topic">输入品牌、产品或策略命题</label><input id="topic" maxlength="160" value="如何让年轻人爱上白开水？" placeholder="例如：如何让年轻人爱上白开水？"></div><div><label id="year-label">选择年份</label><div class="years" id="year-buttons" role="group" aria-labelledby="year-label"></div><input type="hidden" id="year" value="2026"></div></div><div class="buttons main-actions"><button class="primary" id="generate" type="button">生成策略屁话</button><button id="example" type="button">随机命题</button></div></section><div class="status" id="matched" style="color:#666;margin-top:12px;line-height:1.6"></div><article class="paper" id="paper"><div class="meta"><span id="meta"></span><span id="proposal-version">CONFIDENTIAL</span></div><h2 id="heading"></h2><p id="insight"></p><p id="strategy"></p><p class="end" id="ending"></p><div class="foot"><span>本工具纯属行业讽刺，所有洞察均未经过调研。</span><span class="signature">作者：@洪流的广告流言</span></div></article><div class="result-actions"><button id="copy" type="button">复制文案</button><button id="poster" type="button">生成分享海报</button><div class="status" id="status" role="status"></div></div>
 <section class="feedback-panel" aria-labelledby="feedback-title"><div class="panel-kicker">CLIENT FEEDBACK</div><h3 id="feedback-title">客户看完了，怎么说？</h3><div class="feedback-buttons" id="feedback-buttons" role="group" aria-label="模拟客户反馈"></div><p class="feedback-status" id="feedback-status" aria-live="polite">请选择客户反馈，策略部马上改稿。</p></section>
 <section class="counter-panel" aria-label="本机累计生成统计"><div class="panel-kicker">本机累计 · STRATEGY FACTORY</div><div class="counter-grid"><div><strong id="generated-count">0</strong><span>已生产策略屁话</span></div><div><strong id="young-count">0</strong><span>已宣称实现品牌年轻化</span></div><div><strong>0</strong><span>已进行消费者调研</span></div></div><p id="counter-note">仅统计此浏览器中的生成次数，非全站数据。</p></section>
-<section id="poster-panel" class="poster-panel" hidden aria-labelledby="poster-title"><div class="panel-kicker">SHARE YOUR STRATEGY</div><h3 id="poster-title">您的策略已具备传播条件。</h3><img id="poster-preview" alt="策略分享海报预览"><div class="poster-actions"><a id="poster-download" class="poster-download" download="策略屁话生成器.png">保存海报 PNG</a><button type="button" id="poster-close">关闭预览</button></div><p>手机也可长按图片保存，再发给同行。</p></section><div class="foot"><span>© 洪流的广告流言 <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">暂停气泡动画</button></span><span>V2.7 · 命题识别与年代概念匹配 · 无需联网</span></div></main><aside class="bubble-rail right" aria-hidden="true"><span class="comic-bubble b0" style="--tilt:-9deg">吃瓜群众</span><span class="comic-bubble b1" style="--tilt:6deg">洪荒之力</span><span class="comic-bubble b2" style="--tilt:-4deg">佛系</span><span class="comic-bubble b3" style="--tilt:9deg">反差萌</span><span class="comic-bubble b4" style="--tilt:-6deg">社交货币</span><span class="comic-bubble b0" style="--tilt:3deg">国潮</span><span class="comic-bubble b1" style="--tilt:7deg">Z世代</span><span class="comic-bubble b2" style="--tilt:-8deg">私域流量</span><span class="comic-bubble b3" style="--tilt:4deg">内卷</span><span class="comic-bubble b4" style="--tilt:-3deg">破圈</span><span class="comic-bubble b0" style="--tilt:8deg">多巴胺</span><span class="comic-bubble b1" style="--tilt:-5deg">松弛感</span><span class="comic-bubble b2" style="--tilt:2deg">情绪价值</span><span class="comic-bubble b3" style="--tilt:-7deg">活人感</span><span class="comic-bubble b4" style="--tilt:5deg">大水理论</span></aside></div><script>
+<dialog id="poster-panel" class="poster-panel" aria-labelledby="poster-title"><div class="poster-modal-head"><div><div class="panel-kicker">SHARE YOUR STRATEGY</div><h3 id="poster-title">您的策略已具备传播条件。</h3></div><button type="button" id="poster-close" aria-label="关闭海报预览" autofocus>×</button></div><div class="poster-scroll"><img id="poster-preview" alt="策略分享海报预览"></div><div class="poster-actions"><a id="poster-download" class="poster-download" download="策略屁话生成器.png">保存海报 PNG</a></div><p>手机也可长按图片保存，再发给同行。</p></dialog><div class="foot"><span>© 洪流的广告流言 <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">暂停气泡动画</button></span><span>V2.8 · 命题识别与年代概念匹配 · 无需联网</span></div></main><aside class="bubble-rail right" aria-hidden="true"><span class="comic-bubble b0" style="--tilt:-9deg">吃瓜群众</span><span class="comic-bubble b1" style="--tilt:6deg">洪荒之力</span><span class="comic-bubble b2" style="--tilt:-4deg">佛系</span><span class="comic-bubble b3" style="--tilt:9deg">反差萌</span><span class="comic-bubble b4" style="--tilt:-6deg">社交货币</span><span class="comic-bubble b0" style="--tilt:3deg">国潮</span><span class="comic-bubble b1" style="--tilt:7deg">Z世代</span><span class="comic-bubble b2" style="--tilt:-8deg">私域流量</span><span class="comic-bubble b3" style="--tilt:4deg">内卷</span><span class="comic-bubble b4" style="--tilt:-3deg">破圈</span><span class="comic-bubble b0" style="--tilt:8deg">多巴胺</span><span class="comic-bubble b1" style="--tilt:-5deg">松弛感</span><span class="comic-bubble b2" style="--tilt:2deg">情绪价值</span><span class="comic-bubble b3" style="--tilt:-7deg">活人感</span><span class="comic-bubble b4" style="--tilt:5deg">大水理论</span></aside></div><script>
 const D={
 2012:{a:['作为伴随互联网成长起来的80后、90后，他们自嘲是屌丝，却怀揣逆袭高富帅、迎娶白富美的梦想。','面对亚历山大的现实生活，80后、90后感叹伤不起，吐槽躺着也中枪，却始终怀揣草根逆袭的梦想。','不走寻常路、不做别人眼中的自己，是互联网一代鲜明的态度。即使世界末日即将来临，他们也要跳着江南Style传递正能量。'],b:['他们反感高高在上的品牌说教，却乐于用吐槽、恶搞表达自我。','他们需要一个可以表达梦想、释放压力的情感出口。','在他们眼里，能够被分享的东西，才有真正的沟通价值。'],c:['打破传统TVC单向灌输的传播模式，以一部有梦想、有态度、接地气的品牌微电影引发情感共鸣。','用草根视角诠释品牌精神，以一场有爱的病毒营销，让年轻人找到属于自己的正能量。','让品牌走下神坛，借势全民娱乐热点，打造属于品牌自己的江南Style。'],d:['通过优酷土豆视频首发、新浪微博话题互动、意见领袖转发、人人网分享及贴吧口碑传播','通过豆瓣小组、微博大V、人人网及校园路演的线上线下联动','借助病毒视频、微博话题、SNS互动和校园路演'],e:['实现Online与Offline的360°整合传播。','引爆自发传播，让品牌成为草根一代共同的精神符号。'],f:['元芳，你怎么看？','亲，你Hold住了吗？']},
 2014:{a:['伴随着移动互联网的崛起，90后正在成为消费市场的新生力量。他们既是有钱任性的土豪，也是自带萌属性的屌丝。','90后既追求高端大气上档次，也热衷低调奢华有内涵。他们追捧小鲜肉，迷恋都教授，用《小苹果》释放青春活力。','移动互联网时代的年轻人有情怀、爱自拍、爱点赞，用脸萌打造萌萌哒的自己。'],b:['面对品牌的自说自话，他们只想说一句「叔叔，我们不约」。','他们更愿意为有参与感、有情怀的体验买单。','对他们来说，转发分享就是一种自我表达。'],c:['以互联网思维重新审视品牌，以用户思维取代产品思维，以极致体验创造口碑，以参与感打造粉丝经济。','以小而美的用户体验切入，用爆款思维重构品牌与粉丝的关系。','站在移动互联网的风口上，用娱乐化、人格化和社交化思维重新定义品牌。'],d:['借势世界杯、冰桶挑战等社会热点，通过双微联动、二维码互动、H5小游戏和微信红包','通过微信朋友圈、微博话题、H5互动与O2O体验','以粉丝共创为核心，联动双微、二维码及线下体验'],e:['打造一个让小伙伴们都惊呆了的社会化营销事件。','让品牌自带话题，让粉丝主动尖叫。'],f:['也是蛮拼的。','有钱任性。']},
@@ -203,39 +218,95 @@ const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.len
 
 /* local counters, client feedback, PNG poster */
 const counterKey='strategy-bullshit-generator:generated:v1';
-let localCount=0,storageAvailable=true,firstVersion=null,currentRevision='',round=1,feedbackButtons=[],posterUrl=null,posterSerial=0;
+let localCount=0,storageAvailable=true,firstVersion=null,activeVersion=null,round=1,feedbackButtons=[],posterUrl=null,posterSerial=0;
 function readCounter(){try{const v=Number(localStorage.getItem(counterKey)||0);return Number.isSafeInteger(v)&&v>=0?v:0}catch(_){storageAvailable=false;return localCount}}
 function showCounter(){$('generated-count').textContent=localCount.toLocaleString('zh-CN');$('young-count').textContent=localCount.toLocaleString('zh-CN');if(!storageAvailable)$('counter-note').textContent='当前浏览器无法保存历史，仅统计本次打开页面后的生成次数。'}
 localCount=readCounter();showCounter();
 function recordGeneration(){if(storageAvailable)localCount=Math.max(localCount,readCounter());localCount=Math.min(Number.MAX_SAFE_INTEGER,localCount+1);try{if(storageAvailable)localStorage.setItem(counterKey,String(localCount))}catch(_){storageAvailable=false}showCounter()}
 window.addEventListener('storage',e=>{if(e.key===counterKey){localCount=readCounter();showCounter()}});
 const feedbackLabels=['感觉还不够年轻','能不能再拔高一点','缺少一个核心洞察','感觉不够Social','能不能再落地一点','还是用第一版吧'];
-function clearPoster(){posterSerial++;if(posterUrl){URL.revokeObjectURL(posterUrl);posterUrl=null}$('poster-panel').hidden=true;$('poster-preview').removeAttribute('src');$('poster-download').removeAttribute('href')}
-function resetFeedback(r,y,h){firstVersion={...r,y,h};currentRevision='';round=1;$('revision-note').hidden=true;$('revision-note').textContent='';$('feedback-status').textContent='请选择客户反馈，策略部马上改稿。';feedbackButtons.forEach(b=>b.setAttribute('aria-pressed','false'));clearPoster()}
-function applyFeedback(i){
- if(!firstVersion)return;const v=firstVersion,c=v.concepts,who=v.who,subject=v.subject;
- feedbackButtons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
- if(i===5){currentRevision='';$('revision-note').hidden=true;$('revision-note').textContent='';$('feedback-status').textContent='策略部：经过多轮策略验证，第一版更符合品牌当下的发展阶段。已恢复第一版。'}
- else{
- const replies=[
- ['进一步下探年轻人的精神语境，以「'+c[1]+'」为核心，把'+subject+'从一个消费选择升级为年轻人的身份表达。','年轻化的本质在于重新定义'+who+'与'+subject+'的关系。通过'+c[2]+'，让品牌成为年轻人主动表达自我的载体。'],
- ['将'+subject+'的价值从品类层面上升至社会生活方式层面，以「'+c[0]+'」为时代注脚，建立品牌参与当代生活的全新理由。','以「'+c[1]+'」为价值原点，推动'+who+'对美好生活的重新想象，让'+subject+'承载更宏大的时代命题。'],
- ['进一步追问：'+who+'在选择'+subject+'时，真正选择的究竟是什么？透过「'+c[0]+'」，我们看到的是人对自我认同的持续追求。','核心洞察：'+subject+'的消费行为，本质上是'+who+'在日常生活中寻找价值确认的一种方式。以「'+c[1]+'」回应这种需求。'],
- ['以「'+c[1]+'」为社交表达的原点，通过'+c[2]+'，让'+who+'从内容接收者转变为品牌叙事的主动共创者。','把'+subject+'的使用行为转化为可模仿、分享和二次创作的内容单元，联动'+c[2]+'，构建自传播机制。'],
- ['第一阶段通过'+c[2]+'引发关注，第二阶段围绕'+subject+'组织场景体验，第三阶段将用户反馈转化为下一轮传播内容。','从'+subject+'的实际使用行为出发，以「'+c[1]+'」串联体验、内容和反馈三个触点，借助'+c[2]+'实现策略到执行的承接。']
- ];
- round++;currentRevision='第'+round+'版补充策略｜客户反馈：'+feedbackLabels[i]+'。\n'+pick(replies[i]);$('revision-note').textContent=currentRevision;$('revision-note').hidden=false;$('feedback-status').textContent='策略部：已根据您的反馈完成第'+round+'版修改。';recordGeneration();
+
+function clearPoster(){
+ posterSerial++;
+ const dialog=$('poster-panel');
+ if(dialog.open)dialog.close();
+ document.body.classList.remove('poster-open');
+ if(posterUrl){URL.revokeObjectURL(posterUrl);posterUrl=null}
+ $('poster-preview').removeAttribute('src');$('poster-download').removeAttribute('href');
+}
+function renderVersion(v){
+ activeVersion=v;
+ $('heading').textContent=v.h;$('insight').textContent=v.a;$('strategy').textContent=v.b;$('ending').textContent=v.ending;
+ $('proposal-version').textContent='CONFIDENTIAL / V'+v.version;
+ current=[v.y+'年 / CREATIVE STRATEGY',v.h,v.a,v.b,v.ending,'作者：@洪流的广告流言'].join('\n\n');
+ $('status').textContent='';clearPoster();
+}
+function resetFeedback(r,y,h){
+ firstVersion={...r,y,h,version:1};round=1;
+ $('feedback-status').textContent='请选择客户反馈，策略部马上改稿。';
+ feedbackButtons.forEach(b=>b.setAttribute('aria-pressed','false'));renderVersion(firstVersion);
+}
+function rewriteProposal(v,i){
+ const y=v.y,c=v.concepts,who=v.who,subject=v.subject,d=D[y];
+ const p=classify(v.h)||classify(subject);
+ const scene=p?pick(p[5]):pick([subject+'的日常使用',subject+'的购买决策',subject+'的实际体验']);
+ const tension=p?pick(p[4]):'对'+subject+'有着真实需求，却很少主动谈论自己的选择';
+ const lead=pick([yearLead[y],...extraLead[y]]);
+ const action=p?pick(p[6]):'邀请用户以自己的方式重新定义'+subject+'的价值';
+ const options=[
+ {
+ a:[lead+'，年轻人已经不满足于被品牌用年龄来定义。'+who+tension+'。真正值得关注的是，他们如何在'+scene+'中表达自己的生活态度。当「'+c[0]+'」成为新的沟通语境，'+subject+'也需要获得一种属于年轻人的表达方式。',
+ '为什么年轻人愿意讨论自己的生活，却很少主动谈论'+subject+'？'+lead+'，我们需要从年龄标签回到真实行为。'+scene+'既是一个使用场景，也是年轻人寻找自我认同的机会。只有进入他们的表达语境，品牌才有可能真正变年轻。'],
+ b:['因此，我们需要以「'+c[1]+'」为沟通核心，'+action+'，将'+subject+'转化为年轻人能够主动分享的生活符号。通过'+c[2]+'，让年轻人从品牌沟通的目标人群，成为品牌内容的主角。'+pick(d.e),
+ '我们需要从年轻人真正愿意参与的内容出发，以「'+c[1]+'」重新包装'+scene+'，联动'+c[2]+'，让'+subject+'成为他们日常表达的一部分。'+pick(d.e)],
+ e:['让品牌真正走进年轻人的日常语境','让年轻人主动成为品牌的表达者']
+ },
+ {
+ a:[lead+'，'+subject+'的价值早已超越单一品类的功能边界。'+who+tension+'。从'+scene+'这一微观切口出发，我们看到的其实是「'+c[0]+'」所折射的社会生活方式变化。一次看似普通的选择，正在成为个体重新定义美好生活的入口。',
+ '如果把视角从'+subject+'拉到整个时代，我们会发现，'+scene+'不仅关系到一次消费，更关乎人与日常生活的关系。'+lead+'，'+who+tension+'。在「'+c[0]+'」的时代语境下，品类价值有机会被重新放大。'],
+ b:['因此，我们需要把'+subject+'从单一产品价值提升至生活方式价值，以「'+c[1]+'」为核心叙事，'+action+'。通过'+c[2]+'，将个体的日常经验上升为可以共同参与的社会议题。'+pick(d.e),
+ '策略需要从品牌命题上升到时代命题。以「'+c[1]+'」为价值原点，把'+scene+'转化为一场关于美好生活的集体讨论，再以'+c[2]+'建立持续的参与机制。'+pick(d.e)],
+ e:['让小品类承载大时代','从品类价值走向时代价值']
+ },
+ {
+ a:['真正的洞察是什么？'+who+tension+'。表面上，他们在选择'+subject+'；深层来看，他们是在通过'+scene+'确认自己的生活方式。'+lead+'，这种看似矛盾的行为，正是「'+c[0]+'」背后的情感需求。',
+ lead+'，我们重新回到'+scene+'这一具体行为：'+who+tension+'。问题的关键不在于他们有没有需求，而在于他们为什么没有把这种需求和'+subject+'建立更深的关系。这正是「'+c[0]+'」给品牌留下的沟通机会。'],
+ b:['基于这一核心洞察，我们需要以「'+c[1]+'」作为统一的策略抓手，'+action+'，将隐性的需求变成可被感知的品牌体验。再通过'+c[2]+'，把洞察转化为一次用户主动参与的品牌沟通。'+pick(d.e),
+ '由此，我们提炼出一个核心策略：让'+subject+'回应'+who+'在'+scene+'中的自我认同需求。以「'+c[1]+'」串联内容、场景与体验，借助'+c[2]+'持续验证品牌与人的关系。'+pick(d.e)],
+ e:['让每一次沟通都有洞察作为支撑','从真实行为找到品牌增长的机会']
+ },
+ {
+ a:[lead+'，'+who+'的社交表达早已渗透进每一个日常场景。'+who+tension+'。从'+scene+'到朋友之间的分享，真正能够被传播的往往是一种态度、一种身份，或者一个值得接话的梗。「'+c[0]+'」为'+subject+'提供了新的社交入口。',
+ '今天的传播问题，不只是有多少人看过'+subject+'，更是有多少人愿意把它讲给别人。'+lead+'，'+who+tension+'。如果能让'+scene+'成为一个可被讨论的内容场景，品牌就有机会获得新的社交生命。'],
+ b:['因此，我们需要以「'+c[1]+'」为Social Big Idea，把'+subject+'的日常行为设计成可参与、可转发、可二次创作的内容。通过'+c[2]+'，让用户在参与中不断丰富品牌叙事，并将个人表达转化为集体传播。'+pick(d.e),
+ '我们需要放弃单向发布的思路，以「'+c[1]+'」创造属于'+subject+'的社交话题，'+action+'，再联动'+c[2]+'，使品牌内容从一次传播事件变成用户之间持续发生的对话。'+pick(d.e)],
+ e:['让品牌成为用户之间的话题','让每一次分享都成为品牌传播的一部分']
+ },
+ {
+ a:['策略最终必须回到真实场景。'+lead+'，'+who+tension+'。在'+scene+'中，'+subject+'与消费者之间存在一个可以被具体观察和参与的沟通机会。与其停留在概念层面，我们更需要把「'+c[0]+'」转化为可以感知的行动。',
+ '从'+scene+'开始看，'+who+tension+'。这说明'+subject+'的品牌价值只有真正进入使用过程，才可能被用户感知。'+lead+'，我们需要将「'+c[0]+'」拆解为具体的体验触点，而非仅仅停留在传播话术中。'],
+ b:['以「'+c[1]+'」为策略原点，分三阶段推进：第一阶段通过'+c[2]+'完成内容预热；第二阶段围绕'+scene+'，'+action+'；第三阶段收集用户反馈，沉淀可用于后续传播的真实内容。'+pick(d.e),
+ '执行层面，首先围绕'+scene+'设计一个用户可以参与的体验；其次，以「'+c[1]+'」提炼内容表达，并通过'+c[2]+'进行传播；最后以参与反馈反向优化下一轮内容，形成体验、传播与优化的循环。'+pick(d.e)],
+ e:['让策略从PPT走进真实场景','完成从策略推导到执行承接的闭环']
  }
- current=[v.y+'年 / CREATIVE STRATEGY',v.h,v.a,v.b,...(currentRevision?[currentRevision]:[]),v.ending,'作者：@洪流的广告流言'].join('\n\n');$('status').textContent='';clearPoster();
+ ];
+ const q=options[i];return {...v,a:pick(q.a),b:pick(q.b),ending:'最终，实现品牌年轻化，'+pick(q.e)+'。'+yearEnd[y]};
+}
+function applyFeedback(i){
+ if(!firstVersion)return;
+ feedbackButtons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ if(i===5){renderVersion(firstVersion);$('feedback-status').textContent='策略部：经过多轮策略验证，第一版更符合品牌当下的发展阶段。已恢复第一版。';return}
+ let revised;for(let k=0;k<8;k++){revised=rewriteProposal(firstVersion,i);if(!activeVersion||(revised.a!==activeVersion.a&&revised.b!==activeVersion.b&&revised.ending!==activeVersion.ending))break}
+ round++;renderVersion({...revised,version:round});$('feedback-status').textContent='策略部：已根据「'+feedbackLabels[i]+'」重写第'+round+'版提案，请审阅上方正文。';recordGeneration();
 }
 feedbackLabels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');b.onclick=()=>applyFeedback(i);$('feedback-buttons').append(b);feedbackButtons.push(b)});
 const qrRows='1fc1d0cc7f,105e454d41,1758e4865d,175879895d,174c13a95d,1048e0c441,1fd555557f,1f954700,1058f85cce,5b3d6ae36,12d8309707,f1e024319,1d4b23341,1a83bfe328,13693997fb,122e51222c,13d36b28d6,5a4d3ab26,17f5d66e85,1d89f51541,1effcc5cdc,1eae26ea14,1e607dcebb,d9a77447b,1dc8c71141,18034f262c,11f938d763,16bf1632dd,1267aa5bfd,18ef3510,1fc9633551,104f736712,1740864ff7,17450eeac7,174ec55107,104bb10399,1fde936529'.split(',').map(v=>parseInt(v,16).toString(2).padStart(37,'0'));
 function wrapCanvas(ctx,txt,maxWidth){const lines=[];for(const para of String(txt).split('\n')){let line='';for(const ch of Array.from(para)){if(line&&ctx.measureText(line+ch).width>maxWidth){lines.push(line);line=ch}else line+=ch}lines.push(line)}return lines}
 function buildPoster(){
- const v=firstVersion;if(!v)return null;
+ const v=activeVersion;if(!v)return null;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas unavailable');
  const W=1080,margin=65,left=111,contentW=858,font='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
- const parts=[{text:v.h,size:49,weight:900,line:65,gap:27},{text:v.a,size:34,weight:400,line:51,gap:22},{text:v.b,size:34,weight:400,line:51,gap:22},...(currentRevision?[{text:currentRevision,size:30,weight:500,line:46,gap:22}]:[]),{text:v.ending,size:36,weight:900,line:53,gap:24}];
+ const parts=[{text:v.h,size:49,weight:900,line:65,gap:27},{text:v.a,size:34,weight:400,line:51,gap:22},{text:v.b,size:34,weight:400,line:51,gap:22},{text:v.ending,size:36,weight:900,line:53,gap:24}];
  let y=292;parts.forEach(p=>{ctx.font=p.weight+' '+p.size+'px '+font;p.lines=wrapCanvas(ctx,p.text,contentW);p.y=y;y+=p.lines.length*p.line+p.gap});
  const paperBottom=y+60,H=paperBottom+260;canvas.width=W;canvas.height=H;
  ctx.fillStyle='#079cef';ctx.fillRect(0,0,W,H);ctx.textBaseline='top';ctx.textAlign='center';ctx.fillStyle='#111';
@@ -244,7 +315,7 @@ function buildPoster(){
  ctx.font='900 28px '+font;ctx.fillText('屁',W/2-62,91);ctx.fillText('话',W/2-62,124);
  ctx.textAlign='left';ctx.fillStyle='#111';ctx.fillRect(margin+9,194,W-2*margin,paperBottom-185);
  ctx.fillStyle='#fff';ctx.fillRect(margin,185,W-2*margin,paperBottom-185);ctx.strokeStyle='#111';ctx.lineWidth=4;ctx.strokeRect(margin,185,W-2*margin,paperBottom-185);
- ctx.fillStyle='#111';ctx.font='800 24px monospace';ctx.fillText(v.y+' / CREATIVE STRATEGY',left,225);ctx.textAlign='right';ctx.fillText('CONFIDENTIAL',W-left,225);ctx.textAlign='left';ctx.fillRect(left,264,contentW,3);
+ ctx.fillStyle='#111';ctx.font='800 24px monospace';ctx.fillText(v.y+' / CREATIVE STRATEGY',left,225);ctx.textAlign='right';ctx.fillText('CONFIDENTIAL / V'+v.version,W-left,225);ctx.textAlign='left';ctx.fillRect(left,264,contentW,3);
  parts.forEach(p=>{ctx.font=p.weight+' '+p.size+'px '+font;p.lines.forEach((line,i)=>ctx.fillText(line,left,p.y+i*p.line))});
  ctx.font='600 21px '+font;ctx.fillText('本工具纯属行业讽刺，所有洞察均未经过调研。',left,paperBottom-42);
  const qsize=180,qx=W-margin-qsize,qy=paperBottom+40,unit=4;ctx.fillStyle='#fff';ctx.fillRect(qx,qy,qsize,qsize);ctx.fillStyle='#111';qrRows.forEach((row,j)=>Array.from(row).forEach((bit,i)=>{if(bit==='1')ctx.fillRect(qx+16+i*unit,qy+16+j*unit,unit,unit)}));
@@ -253,8 +324,8 @@ function buildPoster(){
 }
 $('poster').onclick=()=>{try{clearPoster();const serial=posterSerial,version=current,canvas=buildPoster();if(!canvas)return;
  canvas.toBlob(blob=>{if(serial!==posterSerial||version!==current)return;if(!blob){$('status').textContent='海报生成失败，请尝试其他浏览器。';return}
- posterUrl=URL.createObjectURL(blob);$('poster-preview').src=posterUrl;$('poster-download').href=posterUrl;$('poster-panel').hidden=false;$('status').textContent='海报已生成，可保存或长按图片。';$('poster-panel').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},'image/png');
+ posterUrl=URL.createObjectURL(blob);$('poster-preview').src=posterUrl;$('poster-download').href=posterUrl;$('poster-panel').showModal();document.body.classList.add('poster-open');$('status').textContent='海报已生成，可保存或长按图片。';},'image/png');
  }catch(_){$('status').textContent='此浏览器暂不支持生成海报。'}};
-$('poster-close').onclick=clearPoster;
+$('poster-close').onclick=clearPoster;$('poster-panel').addEventListener('cancel',e=>{e.preventDefault();clearPoster()});$('poster-panel').addEventListener('click',e=>{if(e.target===$('poster-panel')){const box=$('poster-panel').getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)clearPoster()}});
 
 $('generate').onclick=()=>generate();$('topic').onkeydown=e=>{if(e.key==='Enter')generate()};$('example').onclick=()=>{let t;do{t=pick(examples)}while(t===$('topic').value);$('topic').value=t;generate()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current)}catch(e){const a=document.createElement('textarea');a.value=current;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){$('status').textContent='请手动选中上方文案复制。';return}}$('status').textContent='已复制。请谨慎用于真实提案。'};const motionToggle=$('motion-toggle');motionToggle.onclick=()=>{const paused=document.body.classList.toggle('motion-paused');motionToggle.setAttribute('aria-pressed',String(paused));motionToggle.textContent=paused?'继续气泡动画':'暂停气泡动画'};generate(false);</script></body></html>
